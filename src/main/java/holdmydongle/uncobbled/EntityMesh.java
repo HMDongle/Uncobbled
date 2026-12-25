@@ -97,7 +97,27 @@ public final class EntityMesh {
             normals[i] = n.x; normals[i + 1] = n.y; normals[i + 2] = n.z;
         }
     }
-    private static void loadBones(CobblemonInstance instance, Matrix4f root) {
+    /** The middle of some points of a mesh and the way they face, with the bones that were loaded last. */
+    static void spot(MeshData mesh, int[] some, float[] out) {
+        java.util.Arrays.fill(out, 0);
+        for (int i : some) {
+            float total = 0, x = mesh.position[i * 3], y = mesh.position[i * 3 + 1], z = mesh.position[i * 3 + 2], p = mesh.normal[i * 3], q = mesh.normal[i * 3 + 1], r = mesh.normal[i * 3 + 2];
+            for (int k = 0; k < 4; k++) total += mesh.weight[i * 4 + k];
+            for (int k = 0; k < 4; k++) {
+                float w = total <= 0 ? k == 0 ? 1 : 0 : mesh.weight[i * 4 + k] / total;
+                if (w == 0) continue;
+                int at = (total <= 0 ? boneCount : Math.min(mesh.bone[i * 4 + k], boneCount)) * 12;
+                for (int c = 0; c < 3; c++, at += 4) {
+                    out[c] += w * (bones[at] * x + bones[at + 1] * y + bones[at + 2] * z + bones[at + 3]) / some.length;
+                    out[c + 3] += w * (bones[at] * p + bones[at + 1] * q + bones[at + 2] * r);
+                }
+            }
+        }
+        float length = (float) Math.sqrt(out[3] * out[3] + out[4] * out[4] + out[5] * out[5]);
+        if (length > 1e-8f) for (int c = 3; c < 6; c++) out[c] /= length;
+    }
+
+    static void loadBones(CobblemonInstance instance, Matrix4f root) {
         Matrix4f[] pose = instance.getTransforms();
         Matrix4f m = new Matrix4f();
         int count = pose == null ? 0 : pose.length;

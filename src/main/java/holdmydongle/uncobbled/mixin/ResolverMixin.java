@@ -7,6 +7,7 @@ import com.cobblemon.mod.common.client.render.models.blockbench.PosableState;
 import holdmydongle.uncobbled.Forms;
 import holdmydongle.uncobbled.MenuDraw;
 import holdmydongle.uncobbled.Pictures;
+import holdmydongle.uncobbled.Settings;
 import net.minecraft.class_2960;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -19,19 +20,20 @@ import java.util.List;
 @Mixin(value = VaryingRenderableResolver.class, remap = false)
 abstract class ResolverMixin {
     @Unique private Forms.Pick uncobbled$pick(PosableState state) {
-        return Forms.pick((VaryingRenderableResolver) (Object) this, state.getCurrentAspects());
+        var resolver = (VaryingRenderableResolver) (Object) this;
+        return Settings.get().newModels ? Forms.pick(resolver, state.getCurrentAspects()) : Forms.original(resolver, state);
     }
 
     @Inject(method = "getResolvedModel", at = @At("HEAD"), cancellable = true)
     private void model(PosableState state, CallbackInfoReturnable<class_2960> info) {
         var pick = uncobbled$pick(state);
-        if (pick.smooth()) info.setReturnValue(pick.model());
+        if (pick.model() != null) info.setReturnValue(pick.model());
     }
 
     @Inject(method = "getResolvedPoser", at = @At("HEAD"), cancellable = true)
     private void poser(PosableState state, CallbackInfoReturnable<class_2960> info) {
         var pick = uncobbled$pick(state);
-        if (pick.smooth()) info.setReturnValue(pick.poser());
+        if (pick.poser() != null) info.setReturnValue(pick.poser());
     }
 
     /** Callisto's extra layers are drawn for its block models and do not line up with the smooth ones. */

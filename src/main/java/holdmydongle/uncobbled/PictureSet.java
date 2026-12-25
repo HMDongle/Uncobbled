@@ -33,7 +33,7 @@ public final class PictureSet {
             for (var variation : resolver.getVariations()) forms.add(without(variation.getAspects()));
             for (var look : SkinTable.looks(resolver.getName().toString())) forms.add(without(look));
             // The server never uses the themed recolours, and any other picture is made when it is first needed.
-            forms.removeIf(form -> !java.util.Collections.disjoint(form, Forms.EFFECTS));
+            forms.removeIf(form -> !java.util.Collections.disjoint(form, Forms.EFFECTS) && resolver.getVariations().stream().noneMatch(v -> Forms.ours(v.getModel()) && form.equals(v.getAspects())));
             for (var form : forms) for (var gender : GENDERS) for (var skin : SKINS) {
                 if (!gender.isEmpty() && (form.contains("male") || form.contains("female"))) continue;
                 var aspects = new HashSet<>(form);
@@ -50,7 +50,7 @@ public final class PictureSet {
 
     private static Set<String> without(Set<String> aspects) {
         var out = new HashSet<>(aspects);
-        out.removeAll(Set.of("shiny", "luminous", "exalted"));
+        out.removeAll(Set.of("shiny", "luminous", "exalted", "alpha_eyes"));
         return out;
     }
 }

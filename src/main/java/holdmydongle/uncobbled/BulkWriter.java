@@ -17,6 +17,11 @@ import java.util.function.Function;
 /** Hands a whole mesh to Sodium at once, which is several times faster than corner by corner. Only used when Sodium is installed. */
 final class BulkWriter {
     private static final int STRIDE = 36, FACES = 768;
+    /**
+     * Corners per hand-over (whole faces) when the target is not a plain buffer. A glowing Pokemon is drawn twice, and Sodium
+     * copies each hand-over onto LWJGL's 64 KB stack for that, so a whole part would overflow it. 9 KB leaves room for nesting.
+     */
+    private static final int PIECE = 256;
     private static final Memory PLAIN = new Memory(), READY = new Memory();
 
     private BulkWriter() {}
@@ -52,8 +57,12 @@ final class BulkWriter {
             var writer = VertexBufferWriter.tryOf(out);
             if (writer == null) { EntityMesh.emit(p, out, overlay, color); continue; }
             boolean same = convert != null && format(writer) == format;
-            try (var stack = MemoryStack.stackPush()) {
-                writer.push(stack, same ? ready + (long) p.corner() * size : plain + (long) p.corner() * STRIDE, p.mesh().face.length, same ? format : class_290.field_1580);
+            long at = same ? ready + (long) p.corner() * size : plain + (long) p.corner() * STRIDE;
+            int length = p.mesh().face.length, step = writer instanceof class_287 ? length : PIECE;
+            for (int from = 0; from < length; from += step) {
+                try (var stack = MemoryStack.stackPush()) {
+                    writer.push(stack, at + (long) from * (same ? size : STRIDE), Math.min(step, length - from), same ? format : class_290.field_1580);
+                }
             }
         }
         return true;

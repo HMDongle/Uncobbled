@@ -77,13 +77,14 @@ public final class Skins {
             String name = path.substring(path.lastIndexOf('/') + 1).replace(".pk", "");
             skin = SkinTable.find(species.toString(), name, base, aspects);
         }
-        if (skin == null && !(shaders && needsFlattening(model, base))) return base;
+        boolean red = Alpha.is(aspects) && hasEyes(model, base);
+        if (skin == null && !red && !(shaders && needsFlattening(model, base))) return base;
         // Colours were matched against the plain textures, so they are painted over those rather than the shiny ones.
         if (skin != null && !skin.variant.equals("*")) base = skin.variant;
-        String key = base + MARK + (skin == null ? "" : String.join(",", skin.looks[0]));
+        String key = base + MARK + (skin == null ? "" : String.join(",", skin.looks[0])) + (red ? "+alpha" : "");
         var made = MODELS.computeIfAbsent(model, m -> new HashMap<>());
         Painted painted = made.get(key);
-        if (painted == null) made.put(key, painted = start(model, base, key, skin));
+        if (painted == null) made.put(key, painted = start(model, base, key, skin, red));
         if (painted.variants == null) return base;
         int frame = painted.fps <= 0 ? 0 : (int) Math.floorMod((long) (System.nanoTime() / 1e9 * painted.fps), (long) painted.variants.length);
         return painted.variants[frame];
@@ -95,6 +96,16 @@ public final class Skins {
     }
 
     private static final Map<CompiledModel, Map<String, Boolean>> FLATTEN = new WeakHashMap<>();
+
+    /** True when the eyes have a material of their own that can turn red. */
+    static boolean hasEyes(CompiledModel model, String variant) {
+        if (model.renderObject == null) return false;
+        for (MeshObject object : model.renderObject.objects) {
+            Variant v = object == null ? null : object.getVariant(variant);
+            if (v != null && v.material() != null && !v.hide() && Alpha.eye(v.material().getMaterialName())) return true;
+        }
+        return false;
+    }
 
     private static boolean usesLayers(CompiledModel model, String variant) {
         for (MeshObject object : model.renderObject.objects) {
@@ -117,6 +128,7 @@ public final class Skins {
     public static void release(CompiledModel model) {
         FLATTEN.remove(model);
         MenuDraw.release(model);
+        Alpha.release(model);
         var made = MODELS.remove(model);
         if (made != null) for (Painted painted : made.values()) {
             painted.released = true;
@@ -150,7 +162,7 @@ public final class Skins {
         return "dark".equals(key) ? null : bytes(key);
     }
 
-    private static Painted start(CompiledModel model, String base, String key, SkinTable.Skin skin) {
+    private static Painted start(CompiledModel model, String base, String key, SkinTable.Skin skin, boolean red) {
         var painted = new Painted();
         var jobs = new LinkedHashMap<String, Job>();
         for (MeshObject object : model.renderObject.objects) {
@@ -167,7 +179,7 @@ public final class Skins {
                 var outputs = new ArrayList<Output>();
                 int frames = skin == null ? 1 : skin.frames();
                 int part = 0;
-                for (Job job : jobs.values()) paint(job, skin, frames, "painted/" + id + "_" + part++, outputs);
+                for (Job job : jobs.values()) paint(job, skin, red && Alpha.eye(job.material.getMaterialName()), frames, "painted/" + id + "_" + part++, outputs);
                 for (Output o : outputs) for (Image image : new Image[] {o.diffuse, o.emission, o.overlay}) {
                     if (image == null) continue;
                     image.texture = new ModelTexture(fill(image), null, false);
@@ -183,7 +195,7 @@ public final class Skins {
         return painted;
     }
 
-    private static void paint(Job job, SkinTable.Skin skin, int frames, String name, List<Output> out) throws Exception {
+    private static void paint(Job job, SkinTable.Skin skin, boolean red, int frames, String name, List<Output> out) throws Exception {
         Material m = job.material;
         MaterialValues v = m.values();
         Pixels image = read(job.diffuse);
@@ -196,7 +208,7 @@ public final class Skins {
         Pixels own = read(job.emission);
         for (int f = 0; f < frames; f++) {
             Pixels.Result painted = skin == null ? null : skin.paint(image, m.getMaterialName(), f);
-            Pixels.Result r = image.withEmission(painted, own);
+            Pixels.Result r = red ? image.red() : image.withEmission(painted, own);
             String key = name + "_" + f;
             int w = image.width, h = image.height;
             out.add(new Output(m.getMaterialName(), f, new Image(key, w, h, r.colour()),

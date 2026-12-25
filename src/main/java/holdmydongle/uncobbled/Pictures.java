@@ -102,12 +102,12 @@ public final class Pictures {
             if (skin != null) look = resolver.getName().method_12832() + "/" + skin.variant + "/" + String.join(",", skin.looks[0]);
         }
         var file = class_2960.method_60655(pick.model().method_12836(), "bedrock/pokemon/models/" + pick.model().method_12832());
-        return new Want(resolver.getName(), aspects, file, variant, path + "|" + variant + "|" + look);
+        return new Want(resolver.getName(), aspects, file, variant, path + "|" + variant + "|" + look + (Alpha.is(aspects) ? "+alpha" : ""));
     }
 
     /** The picture to show, an empty one while it is on its way, or null when the model itself has to be drawn. */
     public static class_2960 show(VaryingRenderableResolver resolver, Set<String> aspects) {
-        Want want = want(resolver, aspects);
+        Want want = Settings.get().newModels ? want(resolver, aspects) : null;
         if (want == null) return null;
         Picture picture = PICTURES.computeIfAbsent(want.key, k -> new Picture());
         picture.used = System.nanoTime();

@@ -6,6 +6,6 @@
   "client": ["AnimationAccessor", "RenderObjectAccessor", "GLModelMixin", "CobblemonInstanceMixin", "RareCandyAnimationMixin", "RareCandyActiveAnimationMixin",
     "PosableModelMixin", "RareCandyBoneMixin", "EntityDispatcherMixin", "TextureDataMixin", "CompiledModelMixin",
     "ResolverMixin", "LevelRendererMixin", "ProfileMixin", "PortraitMixin", "PokemonItemMixin", "ClientTickMixin",
-    "ModelRegistryMixin", "TaskQueueMixin", "MultiRenderObjectMixin", "RareCandyMixin", "ModelLoaderMixin", "TextureLoaderMixin", "VariantAccessor", "BufferAccessor"],
+    "ModelRegistryMixin", "TaskQueueMixin", "MultiRenderObjectMixin", "RareCandyMixin", "ModelLoaderMixin", "TextureLoaderMixin", "VariantAccessor", "BufferAccessor", "ParticlesMixin", "SparkleMixin"],
   "injectors": { "defaultRequire": 1 }
 }

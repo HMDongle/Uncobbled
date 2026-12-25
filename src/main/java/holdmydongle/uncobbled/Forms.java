@@ -2,6 +2,7 @@ package holdmydongle.uncobbled;
 
 import com.cobblemon.mod.common.client.render.ModelAssetVariation;
 import com.cobblemon.mod.common.client.render.VaryingRenderableResolver;
+import com.cobblemon.mod.common.client.render.models.blockbench.PosableState;
 import net.minecraft.class_2960;
 
 import java.util.Collections;
@@ -22,6 +23,9 @@ public final class Forms {
 
     private static final Pick KEEP = new Pick(null, null, false);
     private static final Set<String> SKIN = Set.of("shiny", "exalted", "luminous");
+    /** Callisto's own looks have models of their own, even where the name is that of a themed recolour (Shadow Lugia). */
+    static boolean ours(class_2960 model) { return model != null && model.method_12832().startsWith("callisto_"); }
+
     static final Set<String> EFFECTS = Set.of("vintage", "pastel", "shadow", "sketch", "galaxy", "cartoon", "paradox");
     private static final Set<String> HARMLESS = Set.of("alpha_eyes", "legacy", "male", "female", "natural-trim", "power-construct");
     private static final Pattern SUFFIX = Pattern.compile("(.+)-(cloak|rider|form|forme|mode|trim|fusion|cape|color|sea|plate|memory|style|drive|segment-form)");
@@ -104,6 +108,20 @@ public final class Forms {
 
     public static boolean isSmooth(class_2960 model) { return model != null && model.method_12832().endsWith(".pk"); }
 
+    /** What Cobblemon would show if the smooth models were not there. */
+    public static Pick original(VaryingRenderableResolver resolver, PosableState state) {
+        class_2960 model = null, poser = null;
+        var all = resolver.getVariations();
+        for (int i = all.size() - 1; i >= 0 && (model == null || poser == null); i--) {
+            ModelAssetVariation v = all.get(i);
+            boolean ours = isSmooth(v.getModel()) || v.getPoser() != null && v.getPoser().method_12836().equals("generations_core");
+            if (ours || v.getModel() == null && v.getPoser() == null || !v.fits(state)) continue;
+            if (model == null) model = v.getModel();
+            if (poser == null) poser = v.getPoser();
+        }
+        return model == null || poser == null ? KEEP : new Pick(model, poser, false);
+    }
+
     public static Pick pick(VaryingRenderableResolver resolver, Set<String> aspects) {
         var made = PICKS.computeIfAbsent(resolver, r -> Collections.synchronizedMap(new HashMap<>()));
         Pick known = made.get(aspects);
@@ -122,7 +140,7 @@ public final class Forms {
             // A scripted condition can change at any moment, so leave those to Cobblemon.
             if (v.getCondition() != null) return KEEP;
             if (aspects.containsAll(needs)) current = v;
-            if (!isSmooth(v.getModel()) || v.getPoser() == null || !names.containsAll(needs) || !Collections.disjoint(needs, EFFECTS)) continue;
+            if (!isSmooth(v.getModel()) || v.getPoser() == null || !names.containsAll(needs) || !Collections.disjoint(needs, EFFECTS) && !ours(v.getModel())) continue;
             int points = needs.size();
             for (String a : needs) if (a.equals("gmax") || a.startsWith("mega") || a.equals("primal")) points += 5;
             boolean galar = v.getModel().method_12832().contains("galarian");

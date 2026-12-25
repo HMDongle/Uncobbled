@@ -2,6 +2,7 @@ package holdmydongle.uncobbled.mixin;
 
 import com.cobblemon.mod.common.client.render.VaryingRenderableResolver;
 import com.cobblemon.mod.common.client.render.models.blockbench.repository.RenderContext;
+import holdmydongle.uncobbled.Alpha;
 import holdmydongle.uncobbled.EntityMesh;
 import holdmydongle.uncobbled.Exalted;
 import holdmydongle.uncobbled.Forms;
@@ -41,7 +42,7 @@ abstract class RareCandyBoneMixin {
         // The smooth pack only paints during the world, so everything else has to be drawn right here.
         boolean direct = framed || !WorldDraw.world() || Shaders.active();
         instance.setVariant(Skins.choose(model, instance.variant(), context.request(keys.getSPECIES()), context.request(keys.getASPECTS()), direct));
-        if (!framed && WorldDraw.world() && instance instanceof CobblemonInstance shown && model.renderObject != null && model.renderObject.isReady()) Exalted.measure(model, shown);
+        if (!framed && WorldDraw.world() && instance instanceof CobblemonInstance shown && model.renderObject != null && model.renderObject.isReady()) { Exalted.measure(model, shown); Alpha.measure(model, shown); }
         if (!direct || !(instance instanceof CobblemonInstance pokemon)) {
             model.render(instance, fallback);
         } else if (model.renderObject != null && model.renderObject.isReady()) {

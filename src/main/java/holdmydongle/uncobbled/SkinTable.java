@@ -62,7 +62,33 @@ final class SkinTable {
         return out;
     }
 
+    /** The two strongest colours of a skin, for the light around it. Glowing ones count most. */
+    static int[] lively(String species, Set<String> aspects) {
+        Skin best = null;
+        int score = -1;
+        for (Skin skin : CACHE.computeIfAbsent(species, SkinTable::load)) for (String[] look : skin.looks) {
+            if (skin.s == null || look.length <= score || !aspects.containsAll(java.util.Arrays.asList(look).subList(1, look.length))) continue;
+            best = skin; score = look.length;
+        }
+        if (best == null) return null;
+        int first = 0, second = 0;
+        float top = -1, next = -1;
+        for (int round = 0; round < 2; round++) for (int[][] source : best.s) {
+            int r = source[0][15], g = source[0][16], b = source[0][17], high = Math.max(r, Math.max(g, b)), low = Math.min(r, Math.min(g, b));
+            float lively = (high - low) * (.35f + .65f * high / 255f) * (1 + source[0][27] / 510f) + high * .12f;
+            // Light needs to be bright, whatever the shade on the body.
+            float lift = 255f / Math.max(60, high);
+            int rgb = Math.min(255, Math.round(r * lift)) << 16 | Math.min(255, Math.round(g * lift)) << 8 | Math.min(255, Math.round(b * lift));
+            if (round == 0) { if (lively > top) { top = lively; first = rgb; } continue; }
+            int apart = Math.abs((rgb >> 16 & 255) - (first >> 16 & 255)) + Math.abs((rgb >> 8 & 255) - (first >> 8 & 255)) + Math.abs((rgb & 255) - (first & 255));
+            if (apart > 110 && lively > next) { next = lively; second = rgb; }
+        }
+        return new int[] {first, next < 0 ? Aura.mix(first, 0xFFFFFF, .55f) : second};
+    }
+
     static Skin find(String species, String model, String variant, Set<String> aspects) {
+        // Models of Callisto's own looks bring all their colours along.
+        if (model.startsWith("callisto_")) return null;
         Skin best = null;
         int score = -1;
         for (Skin skin : CACHE.computeIfAbsent(species, SkinTable::load)) {

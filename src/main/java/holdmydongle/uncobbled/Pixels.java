@@ -114,6 +114,21 @@ public final class Pixels {
         return new Result(colour, emission, overlay, glows);
     }
 
+    /** The eyes of an Alpha: every shade turns into a glowing red, dark ones deep and bright ones hot. */
+    public Result red() {
+        int n = argb.length;
+        int[] colour = new int[n], emission = new int[n], overlay = new int[n];
+        for (int i = 0; i < n; i++) {
+            int in = argb[i];
+            float v = Math.max(in >> 16 & 255, Math.max(in >> 8 & 255, in & 255)) / 255f, hot = v * v * v;
+            int rgb = pack(.34f + .66f * (float) Math.pow(v, .7), .015f + .3f * hot, .02f + .2f * hot), s = Math.round(150 + 105 * v);
+            colour[i] = in & 0xFF000000 | rgb;
+            emission[i] = 0xFF000000 | s * 0x010101;
+            overlay[i] = s * (in >>> 24) / 255 << 24 | rgb;
+        }
+        return new Result(colour, emission, overlay, true);
+    }
+
     /** The colour formula used by the installed 0.2.2 port. Kept for skins that were approved with it. */
     public Result legacy(float[][] anchors, boolean bodyOnly) {
         int n = argb.length;

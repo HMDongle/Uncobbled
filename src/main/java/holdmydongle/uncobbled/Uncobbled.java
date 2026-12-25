@@ -18,6 +18,7 @@ public final class Uncobbled implements ClientModInitializer {
         GenerationsCore.INSTANCE.setCONFIG(new Config());
         GenerationsCoreClient.INSTANCE.onInitialize(new GenerationsCoreClientFabric());
         Pipelines.REGISTER.subscribe(Priority.NORMAL, (Consumer<Pipelines.PipelineRegister>) Pipelines::initGenerationsPipelines);
+        Hotkey.register();
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
             ModelRegistry.init();
             Pipelines.onInitialize(client.method_1478());
