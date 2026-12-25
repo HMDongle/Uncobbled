@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "uncobbled",
+  "version": "${version}",
+  "name": "Uncobbled",
+  "description": "Smooth, detailed 3D models for the Pokémon in Cobblemon, with fluid animations and full shader support.\n\nLuminous and Exalted Pokémon get their own glowing colours, and every Exalted Pokémon is surrounded by effects that suit it, from Kyogre's splashing water to Groudon's plumes of lava. The new look carries over to your PC, party and plushies too.",
+  "authors": ["HoldMyDongle"],
+  "contributors": ["The Generations team (models and model renderer)"],
+  "license": "GPL-3.0-only",
+  "icon": "assets/uncobbled/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["holdmydongle.uncobbled.Uncobbled"] },
+  "accessWidener": "generationscore.accesswidener",
+  "mixins": ["generations-models.mixins.json", "uncobbled.mixins.json"],
+  "depends": {
+    "minecraft": "=1.21.1",
+    "fabricloader": ">=0.17.2",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*",
+    "architectury": "*",
+    "cobblemon": ["=1.8.2+1.21.1", "=1.8.4+1.21.1"]
+  },
+  "breaks": { "generations_core": "*", "generations_models_port": "*", "callisto_models_fix": "*" }
+}

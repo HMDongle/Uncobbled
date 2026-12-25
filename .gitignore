@@ -1,0 +1,7 @@
+build/
+libs/
+libs-tools/
+pictures/
+notes.md
+__pycache__/
+tools/Build-Local.ps1

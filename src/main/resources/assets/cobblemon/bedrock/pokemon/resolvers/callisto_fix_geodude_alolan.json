@@ -1,0 +1,265 @@
+{
+  "species": "cobblemon:geodude",
+  "order": 3,
+  "variations": [
+    {
+      "poser": "generations_core:geodude_alolan",
+      "model": "generations_core:geodude_alolan.pk",
+      "variant": "normal",
+      "layers": [],
+      "aspects": [
+        "alolan"
+      ],
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan"
+      ],
+      "variant": "shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "alolan",
+        "vintage"
+      ],
+      "variant": "vintage_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "vintage"
+      ],
+      "variant": "vintage_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "alolan",
+        "pastel"
+      ],
+      "variant": "pastel_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "pastel"
+      ],
+      "variant": "pastel_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "alolan",
+        "galaxy"
+      ],
+      "variant": "galaxy_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "galaxy"
+      ],
+      "variant": "galaxy_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "alolan",
+        "shadow"
+      ],
+      "variant": "shadow_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "shadow"
+      ],
+      "variant": "shadow_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "sketch",
+        "alolan"
+      ],
+      "variant": "sketch_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "sketch",
+        "alolan"
+      ],
+      "variant": "sketch_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "vintage"
+      ],
+      "variant": "vintage_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "vintage"
+      ],
+      "variant": "vintage_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "pastel"
+      ],
+      "variant": "pastel_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "pastel"
+      ],
+      "variant": "pastel_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "galaxy"
+      ],
+      "variant": "galaxy_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "galaxy"
+      ],
+      "variant": "galaxy_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "shadow"
+      ],
+      "variant": "shadow_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "alolan",
+        "shadow"
+      ],
+      "variant": "shadow_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "sketch",
+        "alolan"
+      ],
+      "variant": "sketch_normal",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-normal.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-normal.png"
+      }
+    },
+    {
+      "aspects": [
+        "shiny",
+        "sketch",
+        "alolan"
+      ],
+      "variant": "sketch_shiny",
+      "sprites": {
+        "profile": "generations_core:textures/pokemon/geodude_alolan/profile-shiny.png",
+        "portrait": "generations_core:textures/pokemon/geodude_alolan/portrait-shiny.png"
+      }
+    }
+  ]
+}
